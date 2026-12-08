@@ -63,7 +63,7 @@
     it.best = prices.length ? Math.min(...prices) : null;
     if (prices.length === 2) it.bestStore = it.lowes <= it.hd ? "Lowe's Pro" : "Home Depot Pro";
     else it.bestStore = prices.length === 1 ? (it.lowes != null ? "Need Home Depot price" : "Need Lowe's price") : "";
-    it.reorderQty = (it.status === "Low" || it.status === "Out of stock") && it.target != null ? Math.max(0, it.target - (it.qty ?? 0)) : null;
+    it.reorderQty = it.qty != null && it.target != null ? Math.max(0, it.target - it.qty) : null;
     it.reorderCost = it.reorderQty != null && it.best != null ? it.reorderQty * it.best : null;
     return it;
   }
@@ -136,7 +136,7 @@
       <td>${esc(i.bestStore) || "—"}</td><td class="num">${money(i.best)}</td><td class="num">${money(i.reorderCost)}</td></tr>`).join("");
     const empty = pending === items.length && items.length
       ? "Nothing to order yet: no stock counts, minimums or targets are filled in. Enter Quantity, Min Qty and Target Qty in the sheet."
-      : "Nothing is at or below its minimum.";
+      : "Everything is at or above its target.";
     $("#ord").innerHTML = head + (body || `<tr><td colspan="7" class="empty">${empty}</td></tr>`);
   }
 
