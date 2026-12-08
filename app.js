@@ -8,7 +8,7 @@
   // Sheet header (normalized: lowercase letters/digits only) -> field name.
   const COLS = {
     itemid: "id", itemname: "name", category: "category", location: "location",
-    quantity: "qty", unit: "unit", minqty: "min", targetqty: "target",
+    quantity: "qty", onhandquantity: "qty", onhand: "qty", unit: "unit", minqty: "min", targetqty: "target",
     lowesproprice: "lowes", homedepotproprice: "hd", lowesitem: "lowesSku",
     homedepotskulink: "hdSku", lastupdated: "updated", notes: "notes",
     lastorderdate: "orderDate", lastorderqty: "orderQty",
